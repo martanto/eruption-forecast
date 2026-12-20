@@ -15,7 +15,7 @@ It is a research tool and must not be used as the sole basis for public safety d
 
 ## Navigation
 
-[Pipeline Atlas: interactive architecture explorer](Architecture-Explorer) offers Pipeline and Timeline views, source excerpts, scenario comparisons and implementation caveats. Run it locally from `app/`; it does not execute Python models.
+[Pipeline Atlas: interactive architecture explorer](Architecture-Explorer) offers Pipeline and Timeline views, source excerpts, scenario comparisons and implementation caveats. Run it locally from `app/`; it does not execute Python models. To reuse its forecast probability and ROC charts in another app, see [Reusing the Forecast Charts](Forecast-Chart-Reuse).
 
 | # | Page | Description |
 |---|------|-------------|
