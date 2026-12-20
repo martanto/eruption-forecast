@@ -12,7 +12,7 @@ Process raw seismic tremor, extract time-series features, train multi-seed class
 
 ## Interactive training guides
 
-Pipeline Atlas in `app/` includes four linked teaching routes: `/labelling`, `/random-under-sampler`, `/seed-ensemble` and `/classifier-ensemble`. Follow a majority-class draw, per-seed fitting and equal-weight classifier consensus using synthetic examples. The pages include the supplied reference images and distinguish their illustrations from the current implementation. See [Training walkthroughs](wiki/Training-Walkthroughs.md) and [Architecture Explorer](wiki/Architecture-Explorer.md) for content and local launch instructions.
+Pipeline Atlas in `app/` includes linked teaching routes: `/labelling`, the Training Guideline (`/seed-ensemble`, `/features-matrix`, `/random-under-sampler`, `/feature-selection`, `/grid-cv` and `/classifier-ensemble`; the Training link opens `/seed-ensemble`) and `/prediction`. Follow a majority-class draw, per-seed fitting and equal-weight classifier consensus using synthetic examples. The random undersampling page explains `sampling_strategy=0.75` with a worked class-count example; the feature-selection page adds a synthetic-data explainer for the two-sample Kolmogorov–Smirnov test, Fisher's exact test (with a worked C(n, r) calculation) and the Benjamini–Yekutieli false discovery rate correction; the ensemble pages include their supplied reference images. Formulas are typeset with [KaTeX](https://katex.org/) through the shared `MathExpr` / `MathText` components, and the wording follows standard seismological, machine-learning and statistical terminology (for example, false positives and false negatives, inter-seed standard deviation, window step). See [Training walkthroughs](wiki/Training-Walkthroughs.md) and [Architecture Explorer](wiki/Architecture-Explorer.md) for content and local launch instructions.
 
 ## References and Acknowledgments
 
@@ -885,7 +885,7 @@ uv run python main.py
 
 ## Interactive labelling guide
 
-The static [Pipeline Atlas](wiki/Architecture-Explorer.md#labelling-walkthrough) includes a **Labelling walkthrough** in its toolbar (`/labelling`). Step through Continuous labels, dynamic per-eruption labels and tremor-matrix construction using a two-day look-back, six-hour slide and three forecast calendar days including eruption day. Select timestamps to inspect labels and tremor slices, compare overlapping event histories, and simulate incomplete windows. All tremor values in this guide are synthetic; it does not run the Python pipeline.
+The static [Pipeline Atlas](wiki/Architecture-Explorer.md#labelling-walkthrough) includes a **Labelling walkthrough** in its toolbar (`/labelling`). Step through Continuous labels, dynamic per-eruption labels and tremor-matrix construction using a two-day look-back, six-hour window step and three forecast calendar days including eruption day. Select timestamps to inspect labels and tremor slices, compare overlapping event histories, and simulate incomplete windows. All tremor values in this guide are synthetic; it does not run the Python pipeline.
 
 ## License
 
@@ -897,4 +897,4 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 **Version:** 0.5.0
 **Status:** Active Development
-**Last Updated:** 2026-10-13
+**Last Updated:** 2026-10-27
