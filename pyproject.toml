@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "eruption-forecast"
-version = "0.6.1"
+version = "0.7.0"
 authors = [
     {name = "Martanto", email = "martanto@live.com"},
 ]
@@ -24,7 +24,7 @@ keywords = [
 requires-python = ">=3.11"
 dependencies = [
     "obspy>=1.5.0,<2",
-    "tsfresh>=0.21,<1",
+    "tsfresh>=0.22,<0.23",
     "loguru>=0.7,<1",
     "pandas>=3.0.2,<4",
     "imbalanced-learn>=0.14.1,<0.15",

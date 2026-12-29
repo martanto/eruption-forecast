@@ -54,7 +54,7 @@ A working install prints `<class 'eruption_forecast.model.forecast_model.Forecas
 | `pandas` (≥ 3.0.0) | Time-series manipulation and CSV IO |
 | `numpy` | Numerical kernels for tremor metrics |
 | `scipy` | Signal processing (filtering, FFT) |
-| `tsfresh` | Automated extraction of 700+ time-series features |
+| `tsfresh` (≥ 0.22, < 0.23) | Automated extraction of 700+ time-series features - see [Upgrading tsfresh](Output-Structure#upgrading-tsfresh) before reusing older results |
 | `scikit-learn` | Classifiers, CV splitters, GridSearchCV |
 | `imbalanced-learn` | `RandomUnderSampler` for class imbalance |
 | `xgboost` (≥ 3.x) | Gradient boosting |

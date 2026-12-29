@@ -235,7 +235,33 @@ and the next run computes the same identity, the `.pkl` is loaded instead of rec
 and `fm.explain(..., use_cache=True)` (all defaults) use the cache; flip any of them to
 `False` to force a clean run of that stage. `use_cache` gates both the load and the write —
 it is independent of `overwrite`, which additionally controls plot / per-classifier artefact
-regeneration.
+regeneration. In particular, `fm.train(overwrite=True)` and `fm.predict(overwrite=True)` still load
+a matching pickle unless `use_cache=False` is passed too.
+
+### Upgrading tsfresh
+
+Version 0.7.0 requires `tsfresh>=0.22,<0.23`. tsfresh 0.22 changes how some features are calculated,
+so its output is not interchangeable with output from 0.21:
+
+- Corrected values: `sample_entropy`, `benford_correlation`, the kurtosis in `fft_aggregated`, and some
+  cases of `ar_coefficient`, `spkt_welch_density` and `mean_n_absolute_max`.
+- `mean_n_absolute_max` now produces three columns per tremor column instead of one, so feature
+  selection can pick a different set.
+- Feature columns are sorted alphabetically. Forecasting is not affected, because each seed selects its
+  features by name.
+
+**Neither the cache identity nor the feature-matrix filenames record the tsfresh version.** Results from
+an older version are reused without a warning, and a model trained on old features will accept new ones.
+After upgrading:
+
+- **Use a new `output_dir` and train again.** This is the safest option.
+- To reuse the same directory, delete its `training/`, `prediction/`, `evaluation/` and `explanation/`
+  folders first. For a scenario sweep, delete the scenario's folder instead.
+- Do not rely on `overwrite=True` alone (see above). Adding `use_cache=False` gives a clean run, but
+  leaves the old pickles on disk, where a later run with `use_cache=True` can load them.
+- Do not compare scores between runs made with different tsfresh versions.
+
+Tremor CSVs under `tremor/` do not depend on tsfresh and can be kept.
 
 ---
 
