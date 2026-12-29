@@ -826,7 +826,7 @@ All outputs land under `{output_dir}/{network}.{station}.{location}.{channel}/` 
 - Python ≥ 3.11
 - pandas ≥ 3.0.0, numpy, scipy
 - obspy (seismic data processing)
-- tsfresh (time-series feature extraction)
+- tsfresh ≥ 0.22, < 0.23 (time-series feature extraction). Upgrading from an older version? See [Upgrading tsfresh](wiki/Output-Structure.md#upgrading-tsfresh)
 - scikit-learn, imbalanced-learn
 - xgboost ≥ 3.x
 - shap ≥ 0.46
